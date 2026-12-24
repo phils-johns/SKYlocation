@@ -12,10 +12,8 @@ export async function createClient() {
       getAll() {
         return cookieStore.getAll();
       },
-      setAll(cookiesToSet) {
-        for (const { name, value, options } of cookiesToSet) {
-          cookieStore.set(name, value, options);
-        }
+      setAll() {
+        // Supabase session cookies are refreshed and persisted in proxy.ts.
       },
     },
   });

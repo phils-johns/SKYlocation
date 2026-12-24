@@ -36,6 +36,8 @@ set role = 'admin', is_active = true;
 
 Remplacez l’adresse par celle du compte à autoriser. Aucun compte n’obtient le rôle administrateur automatiquement.
 
+Le proxy Next.js renouvelle la session Supabase et écrit les cookies de réponse avant le rendu des pages. Les composants serveur ne modifient pas directement les cookies.
+
 ## Données isolées
 
 SKY-location utilise sa propre table `sky_location_listings` et son bucket public `sky-location-listings`. Le tableau de bord permet de publier des chambres ou des voitures à l’heure, à la journée ou au mois. Les annonces CY-rent ne sont ni affichées ni modifiées par cette application. Les règles SQL réservent les actions d’administration aux comptes actifs dont le rôle est `admin`.
