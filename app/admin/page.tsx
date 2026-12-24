@@ -8,7 +8,7 @@ import { ListingsManager } from "./listings-manager";
 import { SignOutButton } from "./sign-out-button";
 
 export const metadata: Metadata = {
-  title: "Administration | SKY-location",
+  title: "Administration des annonces | SKY-location",
   robots: { index: false, follow: false },
 };
 
@@ -87,8 +87,8 @@ export default async function AdminPage() {
       <AdminHeader />
       <section className="sky-admin-intro">
         <span className="sky-overline">Espace administration</span>
-        <h1>Gérer les logements</h1>
-        <p>Publiez et gérez les annonces visibles sur SKY-location.</p>
+        <h1>Gérer les annonces</h1>
+        <p>Publiez des chambres et des voitures avec leurs tarifs de location.</p>
         <SignOutButton />
       </section>
       {listingsError ? (

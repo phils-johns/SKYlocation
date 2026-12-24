@@ -40,12 +40,22 @@ create table if not exists public.sky_location_listings (
   title text not null check (char_length(trim(title)) between 3 and 100),
   description text not null check (char_length(trim(description)) between 10 and 1200),
   location text not null check (char_length(trim(location)) between 2 and 120),
+  listing_type text not null default 'property' check (listing_type in ('property', 'room', 'car')),
+  rental_period text not null default 'month' check (rental_period in ('hour', 'day', 'month')),
   price_fcfa integer not null check (price_fcfa > 0),
   image_url text not null,
   image_path text not null unique,
   is_published boolean not null default true,
   created_at timestamptz not null default now()
 );
+
+alter table public.sky_location_listings
+  add column if not exists listing_type text not null default 'property'
+    check (listing_type in ('property', 'room', 'car'));
+
+alter table public.sky_location_listings
+  add column if not exists rental_period text not null default 'month'
+    check (rental_period in ('hour', 'day', 'month'));
 
 create index if not exists sky_location_listings_published_created_idx
   on public.sky_location_listings (is_published, created_at desc);

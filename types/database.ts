@@ -18,6 +18,8 @@ export interface Database {
         title: string;
         description: string;
         location: string;
+        listing_type: "property" | "room" | "car";
+        rental_period: "hour" | "day" | "month";
         price_fcfa: number;
         image_url: string;
         image_path: string;

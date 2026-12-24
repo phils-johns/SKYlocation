@@ -2,15 +2,16 @@
 
 :root {
   --coffee: #6f4e37;
-  --coffee-dark: #4b3621;
+  --coffee-dark: #38271d;
   --coffee-soft: #a98262;
-  --cream: #f7f2ea;
-  --paper: #fff;
-  --ink: #30261f;
-  --muted: #796b60;
-  --line: #eadfd2;
-  --shadow: 0 14px 38px rgba(75, 54, 33, .09);
-  --theme-gradient: linear-gradient(120deg, rgba(78,54,39,.30), rgba(179,179,179,.34), rgba(136,123,101,.30), rgba(78,54,39,.30));
+  --cream: #61452f;
+  --paper: #3f2d21;
+  --ink: #fff;
+  --muted: #fff;
+  --line: rgba(255,255,255,.22);
+  --shadow: 0 14px 38px rgba(0,0,0,.24);
+  --highlight: #fff;
+  --theme-gradient: linear-gradient(120deg, #38271d, #57402e, #463222, #38271d);
 }
 
 * { box-sizing: border-box; }
@@ -312,9 +313,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .sky-filter-row { gap: 7px; margin: 19px 0; }
   .sky-filter-row span { padding: 9px 10px; font-size: 9px; }
   .sky-listing-grid { grid-template-columns: 1fr; gap: 15px; }
-  .sky-listing-card { display: grid; grid-template-columns: .9fr 1.1fr; }
-  .sky-listing-photo { height: 100%; min-height: 160px; }
-  .sky-listing-details { padding: 14px 12px; display: flex; flex-direction: column; justify-content: center; }
+  .sky-listing-card { display: grid; grid-template-columns: 1fr; }
+  .sky-listing-photo { height: 210px; min-height: 0; }
+  .sky-listing-details { padding: 18px; }
   .sky-listing-details h3 { margin: 8px 0 10px; font-size: 20.8px; }
   .sky-listing-location { font-size: 9px; }
   .sky-price strong { font-size: 12px; }
@@ -349,4 +350,114 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; }
   .sky-dock, .sky-page, .sky-admin-page, .sky-install-gate { animation: none; }
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline-color: rgba(255,255,255,.85);
+}
+.sky-brand, .sky-brand > span:last-child > span,
+.sky-hero h1, .sky-section-heading h2, .sky-approach h2, .sky-listing-details h3,
+.sky-price strong, .sky-admin-intro h1, .sky-admin-panel h1, .sky-admin-panel h2,
+.sky-admin-list-heading h2, .sky-admin-listing-info strong {
+  color: #fff;
+}
+.sky-overline, .sky-hero h1 em, .sky-contact h2 em,
+.sky-contact-link svg, .sky-all-link svg, .sky-filter-row svg,
+.sky-trust-note svg, .sky-floating-note svg, .sky-listing-location svg,
+.sky-scroll-cue span, .sky-admin-public-link, .sky-admin-panel > a,
+.sky-message a {
+  color: var(--highlight);
+}
+.sky-hero h1 em, .sky-contact h2 em {
+  font-weight: 700;
+}
+.sky-contact .sky-overline {
+  color: #fff;
+}
+.sky-scroll-cue span {
+  background: var(--highlight);
+}
+.sky-mobile-contact {
+  color: #fff;
+}
+.sky-photo-label, .sky-floating-note {
+  color: #fff;
+  border-color: var(--line);
+  background: rgba(48,34,25,.94);
+}
+.sky-label-icon, .sky-approach-copy li > span, .sky-admin-icon {
+  color: #fff;
+  background: var(--coffee);
+}
+.sky-photo-label small {
+  color: var(--muted);
+}
+.sky-listing-card, .sky-admin-panel, .sky-admin-listing, .sky-admin-empty,
+.sky-install-card {
+  color: #fff;
+  border-color: var(--line);
+  background: rgba(56,39,29,.92);
+}
+.sky-listing-tag, .sky-photo-arrow {
+  color: #fff;
+  border-color: var(--line);
+  background: rgba(56,39,29,.96);
+}
+.sky-listing-contact, .sky-primary-button, .sky-contact-button, .sky-admin-submit,
+.sky-install-button {
+  color: #fff;
+}
+.sky-message {
+  color: #fff;
+  border-color: var(--line);
+  background: rgba(56,39,29,.94);
+}
+.sky-error, .sky-admin-message, .sky-install-error {
+  color: #fff !important;
+  background: #713c32;
+}
+.sky-admin-success, .sky-install-status {
+  color: #fff !important;
+  background: #31583c;
+}
+.sky-admin-form > label, .sky-admin-form-row > label {
+  color: #fff;
+}
+.sky-form-input, .sky-phone-field {
+  color: #30261f;
+  background: #fff;
+}
+.sky-phone-field > span, .sky-phone-field input {
+  color: #30261f;
+}
+.sky-admin-list-heading > span {
+  color: #fff;
+  background: var(--coffee);
+}
+.sky-admin-delete, .sky-logout-button {
+  color: #fff;
+  border-color: var(--line);
+  background: var(--coffee);
+}
+.sky-dock {
+  border-color: var(--line);
+  background: linear-gradient(120deg, rgba(47,33,24,.94), rgba(79,56,40,.9), rgba(56,39,29,.94));
+}
+.sky-dock > a {
+  color: #fff;
+  background: rgba(111,78,55,.96);
+}
+.sky-dock .sky-dock-current {
+  color: #fff;
+  background: #302219;
+}
+.sky-install-card h1, .sky-install-instructions strong {
+  color: #fff;
+}
+.sky-install-instructions {
+  border-color: var(--line);
+  background: rgba(97,69,47,.82);
+}
+.sky-install-card > p, .sky-install-instructions p {
+  color: var(--muted);
 }

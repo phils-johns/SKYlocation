@@ -16,6 +16,16 @@ const allowedImageTypes = new Map([
 ]);
 
 type Listing = Database["public"]["Tables"]["sky_location_listings"]["Row"];
+const listingTypeLabels: Record<Listing["listing_type"], string> = {
+  property: "Logement",
+  room: "Chambre",
+  car: "Voiture",
+};
+const rentalPeriodLabels: Record<Listing["rental_period"], string> = {
+  hour: "heure",
+  day: "jour",
+  month: "mois",
+};
 
 export function ListingsManager({ listings }: { listings: Listing[] }) {
   const router = useRouter();
@@ -34,19 +44,29 @@ export function ListingsManager({ listings }: { listings: Listing[] }) {
     const title = String(values.get("title") ?? "").trim();
     const description = String(values.get("description") ?? "").trim();
     const location = String(values.get("location") ?? "").trim();
+    const listingType = values.get("listing_type");
+    const rentalPeriod = values.get("rental_period");
     const price = Number(values.get("price"));
     const image = values.get("image");
 
+    if (listingType !== "room" && listingType !== "car") {
+      setMessage("Choisissez un type d’annonce valide.");
+      return;
+    }
+    if (rentalPeriod !== "hour" && rentalPeriod !== "day" && rentalPeriod !== "month") {
+      setMessage("Choisissez une période de location valide.");
+      return;
+    }
     if (title.length < 3 || description.length < 10 || location.length < 2) {
       setMessage("Renseignez un titre, une description d’au moins 10 caractères et un lieu.");
       return;
     }
     if (!Number.isSafeInteger(price) || price < 1) {
-      setMessage("Le prix mensuel doit être un nombre entier positif en FCFA.");
+      setMessage("Le tarif doit être un nombre entier positif en FCFA.");
       return;
     }
     if (!(image instanceof File) || image.size === 0) {
-      setMessage("Choisissez une photo du logement.");
+      setMessage("Choisissez une photo de l’annonce.");
       return;
     }
     if (!allowedImageTypes.has(image.type)) {
@@ -82,6 +102,8 @@ export function ListingsManager({ listings }: { listings: Listing[] }) {
         title,
         description,
         location,
+        listing_type: listingType,
+        rental_period: rentalPeriod,
         price_fcfa: price,
         image_url: imageUrl,
         image_path: imagePath,
@@ -96,7 +118,7 @@ export function ListingsManager({ listings }: { listings: Listing[] }) {
       }
 
       form.reset();
-      setSuccess("Le logement a été publié sur SKY-location.");
+      setSuccess(`${listingTypeLabels[listingType]} publiée sur SKY-location.`);
       router.refresh();
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Une erreur est survenue pendant l’enregistrement.");
@@ -140,46 +162,63 @@ export function ListingsManager({ listings }: { listings: Listing[] }) {
       <section className="sky-admin-panel">
         <div className="sky-admin-panel-heading">
           <span className="sky-admin-icon"><ImagePlus size={19} /></span>
-          <div><h2>Ajouter un logement</h2><p>Les annonces publiées seront visibles par tous les visiteurs.</p></div>
+          <div><h2>Ajouter une annonce</h2><p>Publiez une chambre ou une voiture avec son tarif de location.</p></div>
         </div>
         <form className="sky-admin-form" onSubmit={(event) => void addListing(event)}>
           <label>
-            Titre du logement
-            <input className="sky-form-input" name="title" type="text" minLength={3} maxLength={100} placeholder="Ex. Appartement lumineux à Agoè" required />
+            Titre de l’annonce
+            <input className="sky-form-input" name="title" type="text" minLength={3} maxLength={100} placeholder="Ex. Chambre à Agoè ou Toyota Corolla" required />
           </label>
           <label>
             Description
-            <textarea className="sky-form-input sky-textarea" name="description" rows={4} minLength={10} maxLength={1200} placeholder="Décrivez les pièces, les équipements et les atouts du logement." required />
+            <textarea className="sky-form-input sky-textarea" name="description" rows={4} minLength={10} maxLength={1200} placeholder="Décrivez la chambre ou le véhicule, ses équipements et ses conditions de location." required />
           </label>
+          <div className="sky-admin-form-row">
+            <label>
+              Type d’annonce
+              <select className="sky-form-input" name="listing_type" defaultValue="room" required>
+                <option value="room">Chambre</option>
+                <option value="car">Voiture</option>
+              </select>
+            </label>
+            <label>
+              Période de location
+              <select className="sky-form-input" name="rental_period" defaultValue="month" required>
+                <option value="hour">À l’heure</option>
+                <option value="day">À la journée</option>
+                <option value="month">Au mois</option>
+              </select>
+            </label>
+          </div>
           <div className="sky-admin-form-row">
             <label>
               Lieu
               <input className="sky-form-input" name="location" type="text" minLength={2} maxLength={120} placeholder="Ex. Agoè, Lomé" required />
             </label>
             <label>
-              Loyer mensuel (FCFA)
+              Tarif (FCFA)
               <input className="sky-form-input" name="price" type="number" min={1} step={1} inputMode="numeric" placeholder="180000" required />
             </label>
           </div>
           <label>
-            Photo (JPG, PNG ou WEBP · 5 Mo maximum)
+            Photo de l’annonce (JPG, PNG ou WEBP · 5 Mo maximum)
             <input className="sky-form-input sky-file-input" name="image" type="file" accept="image/jpeg,image/png,image/webp" required />
           </label>
           {message && <p className="sky-admin-message" role="alert">{message}</p>}
           {success && <p className="sky-admin-success" role="status">{success}</p>}
           <button className="sky-admin-submit" type="submit" disabled={busy}>
-            {busy ? "Publication en cours…" : "Publier le logement"}
+            {busy ? "Publication en cours…" : "Publier l’annonce"}
           </button>
         </form>
       </section>
 
       <section className="sky-admin-list">
         <div className="sky-admin-list-heading">
-          <h2>Logements publiés</h2>
+          <h2>Annonces publiées</h2>
           <span>{listings.length}</span>
         </div>
         {listings.length === 0 ? (
-          <p className="sky-admin-empty">Aucune annonce pour le moment. Ajoutez votre premier logement ci-dessus.</p>
+          <p className="sky-admin-empty">Aucune annonce pour le moment. Ajoutez votre première chambre ou voiture ci-dessus.</p>
         ) : (
           listings.map((listing) => (
             <article className="sky-admin-listing" key={listing.id}>
@@ -187,7 +226,7 @@ export function ListingsManager({ listings }: { listings: Listing[] }) {
               <div className="sky-admin-listing-info">
                 <strong>{listing.title}</strong>
                 <span>{listing.location}</span>
-                <small>{new Intl.NumberFormat("fr-FR").format(listing.price_fcfa)} F / mois</small>
+                <small>{listingTypeLabels[listing.listing_type]} · {new Intl.NumberFormat("fr-FR").format(listing.price_fcfa)} F / {rentalPeriodLabels[listing.rental_period]}</small>
               </div>
               <button
                 className="sky-admin-delete"
