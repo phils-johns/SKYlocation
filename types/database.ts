@@ -24,6 +24,7 @@ export interface Database {
         image_url: string;
         image_path: string;
         is_published: boolean;
+        is_available: boolean;
         created_at: string;
       }>;
     };

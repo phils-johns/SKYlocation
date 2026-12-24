@@ -134,10 +134,14 @@ export default async function HomePage() {
             <article className="sky-listing-card" key={listing.id}>
               <a
                 className="sky-listing-photo"
-                href={whatsappUrl(`Bonjour, je suis intéressé(e) par l’annonce « ${listing.title} » (${listingTypeLabels[listing.listing_type].toLowerCase()}) à ${listing.location}, au tarif de ${new Intl.NumberFormat("fr-FR").format(listing.price_fcfa)} F ${rentalPeriodMessages[listing.rental_period]}.`)}
+                href={listing.is_available
+                  ? whatsappUrl(`Bonjour, je suis intéressé(e) par l’annonce « ${listing.title} » (${listingTypeLabels[listing.listing_type].toLowerCase()}) à ${listing.location}, au tarif de ${new Intl.NumberFormat("fr-FR").format(listing.price_fcfa)} F ${rentalPeriodMessages[listing.rental_period]}.`)
+                  : undefined}
                 target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Contacter SKY-location au sujet de ${listing.title}`}
+                rel={listing.is_available ? "noopener noreferrer" : undefined}
+                aria-label={listing.is_available
+                  ? `Contacter SKY-location au sujet de ${listing.title}`
+                  : `${listing.title}, actuellement indisponible`}
               >
                 <Image
                   className="sky-listing-image"
@@ -148,6 +152,9 @@ export default async function HomePage() {
                   unoptimized
                 />
                 <span className="sky-listing-tag"><span />{listingTypeLabels[listing.listing_type]}</span>
+                <span className={`sky-listing-availability${listing.is_available ? "" : " is-unavailable"}`}>
+                  {listing.is_available ? "Disponible" : "Indisponible"}
+                </span>
                 <span className="sky-photo-arrow"><ArrowUpRight size={18} /></span>
               </a>
               <div className="sky-listing-details">
@@ -155,16 +162,20 @@ export default async function HomePage() {
                 <h3>{listing.title}</h3>
                 <p className="sky-listing-description">{listing.description}</p>
                 <div className="sky-listing-bottom">
-                  <a
-                    className="sky-listing-contact"
-                    href={whatsappUrl(listing.listing_type === "car"
-                      ? `Bonjour, je souhaite réserver la voiture « ${listing.title} » à ${listing.location}.`
-                      : `Bonjour, je souhaite organiser une visite pour le logement « ${listing.title} » à ${listing.location}.`)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {listing.listing_type === "car" ? "Réserver" : "Demander une visite"} <ArrowUpRight size={15} />
-                  </a>
+                  {listing.is_available ? (
+                    <a
+                      className="sky-listing-contact"
+                      href={whatsappUrl(listing.listing_type === "car"
+                        ? `Bonjour, je souhaite réserver la voiture « ${listing.title} » à ${listing.location}.`
+                        : `Bonjour, je souhaite organiser une visite pour le logement « ${listing.title} » à ${listing.location}.`)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {listing.listing_type === "car" ? "Réserver" : "Demander une visite"} <ArrowUpRight size={15} />
+                    </a>
+                  ) : (
+                    <span className="sky-listing-unavailable-note">Indisponible</span>
+                  )}
                   <span className="sky-price"><strong>{new Intl.NumberFormat("fr-FR").format(listing.price_fcfa)}</strong> <small>{rentalPeriodSuffixes[listing.rental_period]}</small></span>
                 </div>
               </div>

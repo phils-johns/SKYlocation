@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ImagePlus, Trash2 } from "lucide-react";
+import { ImagePlus, Pencil, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { createClient } from "../../lib/supabase/client";
@@ -31,8 +31,12 @@ export function ListingsManager({ listings }: { listings: Listing[] }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [deletingId, setDeletingId] = useState("");
+  const [editingId, setEditingId] = useState("");
+  const [updating, setUpdating] = useState(false);
   const [message, setMessage] = useState("");
   const [success, setSuccess] = useState("");
+  const [editMessage, setEditMessage] = useState("");
+  const [editSuccess, setEditSuccess] = useState("");
 
   async function addListing(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -157,6 +161,55 @@ export function ListingsManager({ listings }: { listings: Listing[] }) {
     }
   }
 
+  async function updateListing(event: FormEvent<HTMLFormElement>, listing: Listing) {
+    event.preventDefault();
+    setEditMessage("");
+    setEditSuccess("");
+
+    const values = new FormData(event.currentTarget);
+    const location = String(values.get("location") ?? "").trim();
+    const price = Number(values.get("price"));
+    const availability = values.get("availability");
+
+    if (location.length < 2 || location.length > 120) {
+      setEditMessage("Le lieu doit contenir entre 2 et 120 caractères.");
+      return;
+    }
+    if (!Number.isSafeInteger(price) || price < 1) {
+      setEditMessage("Le tarif doit être un nombre entier positif en FCFA.");
+      return;
+    }
+    if (availability !== "available" && availability !== "unavailable") {
+      setEditMessage("Choisissez une disponibilité valide.");
+      return;
+    }
+
+    setUpdating(true);
+    try {
+      const { error: updateError } = await createClient()
+        .from("sky_location_listings")
+        .update({
+          location,
+          price_fcfa: price,
+          is_available: availability === "available",
+        })
+        .eq("id", listing.id);
+
+      if (updateError) {
+        setEditMessage(`La modification a échoué : ${updateError.message}`);
+        return;
+      }
+
+      setEditingId("");
+      setEditSuccess(`« ${listing.title} » a été mis à jour.`);
+      router.refresh();
+    } catch (error) {
+      setEditMessage(error instanceof Error ? error.message : "La modification a échoué.");
+    } finally {
+      setUpdating(false);
+    }
+  }
+
   return (
     <>
       <section className="sky-admin-panel">
@@ -226,8 +279,25 @@ export function ListingsManager({ listings }: { listings: Listing[] }) {
               <div className="sky-admin-listing-info">
                 <strong>{listing.title}</strong>
                 <span>{listing.location}</span>
-                <small>{listingTypeLabels[listing.listing_type]} · {new Intl.NumberFormat("fr-FR").format(listing.price_fcfa)} F / {rentalPeriodLabels[listing.rental_period]}</small>
+                <small>
+                  {listingTypeLabels[listing.listing_type]} · {new Intl.NumberFormat("fr-FR").format(listing.price_fcfa)} F / {rentalPeriodLabels[listing.rental_period]}
+                  {" · "}{listing.is_available ? "Disponible" : "Indisponible"}
+                </small>
               </div>
+              <button
+                className="sky-admin-edit"
+                type="button"
+                onClick={() => {
+                  setEditingId(editingId === listing.id ? "" : listing.id);
+                  setEditMessage("");
+                  setEditSuccess("");
+                }}
+                disabled={Boolean(deletingId) || updating}
+                aria-label={`Modifier ${listing.title}`}
+                aria-expanded={editingId === listing.id}
+              >
+                <Pencil size={16} /> Modifier
+              </button>
               <button
                 className="sky-admin-delete"
                 type="button"
@@ -237,9 +307,38 @@ export function ListingsManager({ listings }: { listings: Listing[] }) {
               >
                 <Trash2 size={17} />{deletingId === listing.id ? "Suppression…" : "Supprimer"}
               </button>
+              {editingId === listing.id && (
+                <form className="sky-listing-edit-form" onSubmit={(event) => void updateListing(event, listing)}>
+                  <label>
+                    Lieu
+                    <input className="sky-form-input" name="location" type="text" minLength={2} maxLength={120} defaultValue={listing.location} required />
+                  </label>
+                  <label>
+                    Tarif (FCFA)
+                    <input className="sky-form-input" name="price" type="number" min={1} step={1} inputMode="numeric" defaultValue={listing.price_fcfa} required />
+                  </label>
+                  <label>
+                    Disponibilité
+                    <select className="sky-form-input" name="availability" defaultValue={listing.is_available ? "available" : "unavailable"} required>
+                      <option value="available">Disponible</option>
+                      <option value="unavailable">Indisponible</option>
+                    </select>
+                  </label>
+                  {editMessage && <p className="sky-admin-message" role="alert">{editMessage}</p>}
+                  <div className="sky-listing-edit-actions">
+                    <button className="sky-admin-submit" type="submit" disabled={updating}>
+                      {updating ? "Enregistrement…" : "Enregistrer"}
+                    </button>
+                    <button className="sky-admin-cancel" type="button" onClick={() => setEditingId("")} disabled={updating}>
+                      Annuler
+                    </button>
+                  </div>
+                </form>
+              )}
             </article>
           ))
         )}
+        {editSuccess && <p className="sky-admin-success" role="status">{editSuccess}</p>}
       </section>
     </>
   );
