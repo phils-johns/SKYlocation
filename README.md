@@ -1,8 +1,30 @@
-# SKYlocation
-site de reservation de voiture ou logement
+# SKY-location
 
-## Administration
+Application autonome de location immobilière, inspirée de CY-rent et habillée en café et blanc. Le catalogue et le stockage des images sont séparés de CY-rent. L’authentification reprend les comptes administrateurs existants du projet Supabase.
 
-Le dashboard accessible sur `/dashboard` permet de modifier les éléments déjà définis dans `js/listings.js`. Les modifications sont enregistrées dans le stockage local du navigateur et ne changent pas le dépôt.
+## Démarrage
 
-Pour ajouter une carte, copiez un objet dans le tableau `logements` ou `vehicules` de `js/listings.js`, puis publiez le site. Le bouton « Réinitialiser » efface les modifications locales et recharge les valeurs du code source.
+```bash
+cd SKY-location
+npm install
+cp .env.example .env.local
+```
+
+Renseignez les variables Supabase dans `.env.local`, puis exécutez `supabase/sky_location.sql` dans le SQL Editor du même projet Supabase qui contient la table `profiles`.
+
+```bash
+npm run dev
+```
+
+La vitrine est disponible à `/` et l’administration à `/admin`. Les administrateurs se connectent avec leur numéro togolais et leur PIN existants.
+
+## Données isolées
+
+SKY-location utilise sa propre table `sky_location_listings` et son bucket public `sky-location-listings`. Les annonces CY-rent ne sont ni affichées ni modifiées par cette application. Les règles SQL réservent les actions d’administration aux comptes actifs dont le rôle est `admin`.
+
+Variables requises :
+
+```text
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
+```
