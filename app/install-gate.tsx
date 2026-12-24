@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 
 type InstallChoice = {
@@ -31,6 +32,7 @@ function detectPlatform(): InstallPlatform {
 }
 
 export function InstallGate({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
   const [ready, setReady] = useState(false);
   const [installed, setInstalled] = useState(false);
   const [platform, setPlatform] = useState<InstallPlatform>("other");
@@ -98,7 +100,19 @@ export function InstallGate({ children }: { children: ReactNode }) {
     }
   }
 
+<<<<<<< HEAD
+  const isAdminPath = pathname === "/admin" || pathname.startsWith("/admin/");
+  if (installed || isAdminPath) {
+    return (
+      <>
+        {children}
+        {launching && <LoadingScreen launch />}
+      </>
+    );
+  }
+=======
   if (installed) return children;
+>>>>>>> 3aece17360f962fd7f8eb80cdf105a73daafb27f
 
   const instructions = {
     ios: "Dans Safari, touchez Partager, puis « Sur l’écran d’accueil » et « Ajouter ». Rouvrez ensuite SKY-location depuis son icône.",
