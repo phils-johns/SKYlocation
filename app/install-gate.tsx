@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useEffect, useState, type ReactNode } from "react";
-import { LoadingScreen } from "./loading-screen";
 
 type InstallChoice = {
   outcome: "accepted" | "dismissed";
@@ -34,7 +33,6 @@ function detectPlatform(): InstallPlatform {
 export function InstallGate({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [installed, setInstalled] = useState(false);
-  const [launching, setLaunching] = useState(false);
   const [platform, setPlatform] = useState<InstallPlatform>("other");
   const [installPrompt, setInstallPrompt] = useState<DeferredInstallPrompt | null>(null);
   const [installing, setInstalling] = useState(false);
@@ -42,13 +40,7 @@ export function InstallGate({ children }: { children: ReactNode }) {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    const isRunningInstalled = isStandaloneApp();
-    let launchTimeout: number | undefined;
-    setInstalled(isRunningInstalled);
-    if (isRunningInstalled) {
-      setLaunching(true);
-      launchTimeout = window.setTimeout(() => setLaunching(false), 1400);
-    }
+    setInstalled(isStandaloneApp());
     setPlatform(detectPlatform());
     setReady(true);
 
@@ -78,7 +70,6 @@ export function InstallGate({ children }: { children: ReactNode }) {
     displayMode.addEventListener("change", handleDisplayModeChange);
 
     return () => {
-      if (launchTimeout !== undefined) window.clearTimeout(launchTimeout);
       window.removeEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
       window.removeEventListener("appinstalled", handleAppInstalled);
       displayMode.removeEventListener("change", handleDisplayModeChange);
@@ -107,14 +98,7 @@ export function InstallGate({ children }: { children: ReactNode }) {
     }
   }
 
-  if (installed) {
-    return (
-      <>
-        {children}
-        {launching && <LoadingScreen launch />}
-      </>
-    );
-  }
+  if (installed) return children;
 
   const instructions = {
     ios: "Dans Safari, touchez Partager, puis « Sur l’écran d’accueil » et « Ajouter ». Rouvrez ensuite SKY-location depuis son icône.",
