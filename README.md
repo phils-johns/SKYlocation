@@ -21,7 +21,7 @@ La vitrine est disponible à `/` et l’administration à `/admin`. Les administ
 
 ## Installation de l’application
 
-La première visite est bloquée par un écran d’installation jusqu’à ce que le navigateur confirme l’installation ou que SKY-location soit ouvert depuis son icône installée. L’application utilise le logo `public/SKYlocation.png`, un manifeste et un service worker. En production, le site doit être servi en HTTPS ; sur iPhone et iPad, l’installation se fait depuis le menu Partager de Safari.
+La première visite est bloquée par un écran d’installation jusqu’à ce que le navigateur confirme l’installation ou que SKY-location soit ouvert depuis son icône installée. Au lancement, le logo s’anime brièvement ; un indicateur de chargement apparaît aussi lors du chargement des routes. L’application utilise le logo `public/SKYlocation.png`, un manifeste et un service worker. En production, le site doit être servi en HTTPS ; sur iPhone et iPad, l’installation se fait depuis le menu Partager de Safari.
 
 Le script SQL crée une table `profiles` minimale si elle n’existe pas. Après avoir créé ou identifié le compte dans Supabase Authentication, accordez explicitement l’accès administrateur à son profil dans le SQL Editor :
 
