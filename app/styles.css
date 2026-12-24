@@ -10,6 +10,7 @@
   --muted: #796b60;
   --line: #eadfd2;
   --shadow: 0 14px 38px rgba(75, 54, 33, .09);
+  --theme-gradient: linear-gradient(120deg, rgba(78,54,39,.30), rgba(179,179,179,.34), rgba(136,123,101,.30), rgba(78,54,39,.30));
 }
 
 * { box-sizing: border-box; }
@@ -33,7 +34,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   min-height: 100vh;
   padding: 0 6.2% 105px;
   overflow: hidden;
-  background: var(--paper);
+  background: var(--theme-gradient);
+  background-size: 300% 300%;
+  animation: sky-page-gradient 24s ease-in-out infinite;
 }
 .sky-header, .sky-hero, .sky-listings, .sky-approach, .sky-contact, .sky-footer,
 .sky-admin-header, .sky-admin-intro, .sky-admin-panel, .sky-admin-list {
@@ -53,7 +56,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   align-items: center;
   gap: 10px;
   color: var(--coffee-dark);
-  font-size: 20px;
+  font-size: 26px;
   font-weight: 700;
   letter-spacing: -.7px;
 }
@@ -70,7 +73,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   font-size: 21px;
 }
 .sky-desktop-nav { display: flex; align-items: center; gap: clamp(24px, 4vw, 58px); }
-.sky-desktop-nav > a { color: var(--muted); font-size: 12px; }
+.sky-desktop-nav > a { color: var(--muted); font-size: 15.6px; font-weight: 700; }
 .sky-desktop-nav .sky-contact-link { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); font-weight: 700; }
 .sky-contact-link svg, .sky-all-link svg { color: var(--coffee); }
 .sky-mobile-contact { display: none; }
@@ -100,12 +103,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   margin: 25px 0 20px;
   color: var(--coffee-dark);
   font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(46px, 5vw, 72px);
-  font-weight: 600;
+  font-size: clamp(60px, 6.5vw, 94px);
+  font-weight: 700;
   line-height: 1.05;
   letter-spacing: -2.7px;
 }
-.sky-hero h1 em, .sky-contact h2 em { color: var(--coffee); font-weight: 500; }
+.sky-hero h1 em, .sky-contact h2 em { color: var(--coffee); font-weight: 700; }
 .sky-hero-copy > p { width: min(410px, 100%); margin: 0; color: var(--muted); font-size: 14px; line-height: 1.85; }
 .sky-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 25px; margin-top: 30px; }
 .sky-primary-button {
@@ -119,13 +122,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   border-radius: 12px;
   color: #fff;
   background: var(--coffee);
-  font-size: 11px;
+  font-size: 14.3px;
   font-weight: 700;
   transition: background .2s, transform .2s;
 }
 .sky-primary-button:hover, .sky-listing-contact:hover, .sky-admin-submit:hover { background: var(--coffee-dark); }
 .sky-primary-button:hover { transform: translateY(-2px); }
-.sky-text-link { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 11px; }
+.sky-text-link { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14.3px; font-weight: 700; }
 .sky-trust-note { display: flex; align-items: center; gap: 8px; margin-top: 36px; color: var(--muted); font-size: 10px; }
 .sky-trust-note svg { color: var(--coffee); }
 .sky-hero-visual { position: relative; height: 488px; }
@@ -147,14 +150,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   gap: 11px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: #fff;
+  background: rgba(255,255,255,.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   box-shadow: var(--shadow);
 }
 .sky-label-icon { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; color: var(--coffee); background: var(--cream); }
 .sky-photo-label > span:last-child { display: flex; flex-direction: column; gap: 4px; }
 .sky-photo-label strong { font-family: "Playfair Display", Georgia, serif; font-size: 13px; }
 .sky-photo-label small { color: var(--muted); font-size: 9px; }
-.sky-floating-note { position: absolute; top: 24px; right: -24px; padding: 12px 15px; display: flex; align-items: center; gap: 7px; color: var(--ink); background: rgba(255,255,255,.94); box-shadow: var(--shadow); font-size: 9px; }
+.sky-floating-note { position: absolute; top: 24px; right: -24px; padding: 12px 15px; display: flex; align-items: center; gap: 7px; color: var(--ink); background: rgba(255,255,255,.82); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: var(--shadow); font-size: 9px; }
 .sky-floating-note svg { color: var(--coffee); }
 .sky-scroll-cue { position: absolute; left: 0; bottom: 27px; display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 9px; letter-spacing: .8px; text-transform: uppercase; }
 .sky-scroll-cue span { width: 29px; height: 1px; background: var(--coffee); }
@@ -165,16 +170,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   margin: 13px 0 0;
   color: var(--coffee-dark);
   font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(30px, 3.2vw, 43px);
-  font-weight: 600;
+  font-size: clamp(39px, 4.16vw, 56px);
+  font-weight: 700;
   letter-spacing: -1.3px;
 }
-.sky-all-link { display: inline-flex; align-items: center; gap: 9px; padding-bottom: 5px; font-size: 10px; font-weight: 700; }
+.sky-all-link { display: inline-flex; align-items: center; gap: 9px; padding-bottom: 5px; font-size: 13px; font-weight: 700; }
 .sky-filter-row { display: flex; flex-wrap: wrap; gap: 9px; margin: 28px 0 23px; }
 .sky-filter-row span { display: inline-flex; align-items: center; gap: 8px; padding: 10px 13px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 10px; }
 .sky-filter-row svg { color: var(--coffee); }
 .sky-listing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-.sky-listing-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: #fff; box-shadow: var(--shadow); }
+.sky-listing-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.82); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: var(--shadow); }
 .sky-listing-photo { position: relative; height: 234px; display: block; overflow: hidden; }
 .sky-listing-image { object-fit: cover; object-position: center; transition: transform .35s; }
 .sky-listing-photo:hover .sky-listing-image { transform: scale(1.035); }
@@ -185,14 +190,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .sky-listing-details { padding: 18px 17px 16px; }
 .sky-listing-location { display: flex; align-items: center; gap: 5px; color: var(--muted); font-size: 10px; }
 .sky-listing-location svg { color: var(--coffee); }
-.sky-listing-details h3 { margin: 9px 0 19px; color: var(--coffee-dark); font-family: "Playfair Display", Georgia, serif; font-size: 19px; font-weight: 600; }
+.sky-listing-details h3 { margin: 9px 0 19px; color: var(--coffee-dark); font-family: "Playfair Display", Georgia, serif; font-size: 24.7px; font-weight: 700; }
 .sky-listing-description { display: -webkit-box; min-height: 3.6em; margin: -10px 0 14px; overflow: hidden; color: var(--muted); font-size: 10px; line-height: 1.8; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .sky-listing-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 13px; border-top: 1px solid var(--line); }
-.sky-listing-contact { min-height: 38px; padding: 0 10px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 10px; color: #fff; background: var(--coffee); font-size: 9px; white-space: nowrap; }
+.sky-listing-contact { min-height: 38px; padding: 0 10px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 10px; color: #fff; background: var(--coffee); font-size: 11.7px; font-weight: 700; white-space: nowrap; }
 .sky-price strong { color: var(--coffee-dark); font-family: "Playfair Display", Georgia, serif; font-size: 15px; }
 .sky-price small, .sky-listing-note { color: var(--muted); font-size: 9px; }
 .sky-listing-note { margin: 17px 0 0; line-height: 1.6; }
-.sky-message { padding: 20px; border: 1px solid var(--line); border-radius: 12px; color: var(--muted); background: var(--cream); font-size: 12px; line-height: 1.7; }
+.sky-message { padding: 20px; border: 1px solid var(--line); border-radius: 12px; color: var(--muted); background: rgba(247,242,234,.82); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); font-size: 12px; line-height: 1.7; }
 .sky-message a { color: var(--coffee-dark); font-weight: 700; text-decoration: underline; }
 .sky-error { color: #7a3027; background: #fff2ef; }
 
@@ -205,39 +210,41 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .sky-approach-copy li > span { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; color: var(--coffee); background: var(--cream); }
 .sky-contact { position: relative; min-height: 245px; padding: 42px 6%; display: flex; align-items: center; justify-content: space-between; gap: 24px; overflow: hidden; border-radius: 20px; color: #fff; background: var(--coffee-dark); }
 .sky-contact .sky-overline { color: #e8d8c7; }
-.sky-contact h2 { position: relative; z-index: 1; margin: 16px 0 0; font-family: "Playfair Display", Georgia, serif; font-size: clamp(33px, 4vw, 48px); font-weight: 600; line-height: 1.08; letter-spacing: -1.3px; }
+.sky-contact h2 { position: relative; z-index: 1; margin: 16px 0 0; font-family: "Playfair Display", Georgia, serif; font-size: clamp(42.9px, 5.2vw, 62.4px); font-weight: 700; line-height: 1.08; letter-spacing: -1.3px; }
 .sky-contact h2 em { color: #d4b89c; }
-.sky-contact-button { position: relative; z-index: 1; min-height: 48px; padding: 0 18px; display: inline-flex; align-items: center; gap: 12px; border-radius: 12px; color: #fff; background: var(--coffee); font-size: 10px; font-weight: 700; white-space: nowrap; }
+.sky-contact-button { position: relative; z-index: 1; min-height: 48px; padding: 0 18px; display: inline-flex; align-items: center; gap: 12px; border-radius: 12px; color: #fff; background: var(--coffee); font-size: 13px; font-weight: 700; white-space: nowrap; }
 .sky-contact-decoration { position: absolute; right: 22%; bottom: -96px; color: rgba(255,255,255,.045); font-family: "Playfair Display", Georgia, serif; font-size: 230px; line-height: 1; }
 .sky-footer { min-height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .sky-footer > span, .sky-footer > small { color: var(--muted); font-size: 9px; }
-.sky-footer > small a { margin-left: 12px; color: var(--coffee); }
 .sky-dock { position: fixed; z-index: 30; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(600px, calc(100% - 24px)); min-height: 73px; padding: 9px; display: flex; align-items: center; gap: 5px; overflow: hidden; border: 1px solid rgba(255,255,255,.55); border-radius: 24px; background: linear-gradient(120deg, rgba(78,54,39,.82), rgba(179,179,179,.76), rgba(136,123,101,.82), rgba(78,54,39,.82)); background-size: 300% 300%; animation: sky-dock-gradient 16s ease-in-out infinite; backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%); box-shadow: 0 14px 38px rgba(35,28,20,.24); }
 .sky-dock > a { min-height: 52px; flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px; border-radius: 16px; color: var(--coffee-dark); background: rgba(255,255,255,.82); font-size: 13px; font-weight: 700; white-space: nowrap; }
 .sky-dock .sky-dock-current { color: #fff; background: rgba(75,54,33,.96); }
 .sky-dock-current > span { width: 6px; height: 6px; border-radius: 50%; background: #fff; }
-.sky-dock .sky-dock-admin { flex: 0 0 auto; padding: 0 12px; color: var(--coffee-dark); font-weight: 700; }
 @keyframes sky-dock-gradient {
   0%, 100% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
 }
+@keyframes sky-page-gradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
 
-.sky-admin-page { min-height: 100vh; padding: 0 20px 60px; background: #fcfaf7; }
+.sky-admin-page { min-height: 100vh; padding: 0 20px 60px; background: var(--theme-gradient); background-size: 300% 300%; animation: sky-page-gradient 24s ease-in-out infinite; }
 .sky-admin-header { height: 76px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
-.sky-admin-public-link { color: var(--coffee); font-size: 12px; font-weight: 600; }
+.sky-admin-public-link { color: var(--coffee); font-size: 15.6px; font-weight: 700; }
 .sky-admin-intro { padding: 40px 0 24px; }
-.sky-admin-intro h1, .sky-admin-panel h1 { margin: 12px 0 8px; color: var(--coffee-dark); font-family: "Playfair Display", Georgia, serif; font-size: clamp(30px, 6vw, 44px); }
+.sky-admin-intro h1, .sky-admin-panel h1 { margin: 12px 0 8px; color: var(--coffee-dark); font-family: "Playfair Display", Georgia, serif; font-size: clamp(39px, 7.8vw, 57px); font-weight: 700; }
 .sky-admin-intro p, .sky-admin-panel > p { max-width: 560px; color: var(--muted); font-size: 13px; line-height: 1.7; }
 .sky-admin-intro > div { margin-top: 16px; }
-.sky-admin-panel { margin-top: 20px; padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: #fff; box-shadow: var(--shadow); }
-.sky-admin-panel h2 { margin-top: 0; color: var(--coffee-dark); font-family: "Playfair Display", Georgia, serif; }
+.sky-admin-panel { margin-top: 20px; padding: 24px; border: 1px solid rgba(255,255,255,.7); border-radius: 16px; background: rgba(255,255,255,.78); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: var(--shadow); }
+.sky-admin-panel h2 { margin-top: 0; color: var(--coffee-dark); font-family: "Playfair Display", Georgia, serif; font-size: 31px; font-weight: 700; }
 .sky-admin-panel > a { display: inline-flex; margin-top: 12px; color: var(--coffee); font-weight: 700; }
 .sky-admin-panel-heading { display: flex; align-items: center; gap: 13px; margin-bottom: 22px; }
 .sky-admin-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; color: var(--coffee); background: var(--cream); }
-.sky-admin-panel-heading h2 { margin: 0 0 5px; font-size: 22px; }
+.sky-admin-panel-heading h2 { margin: 0 0 5px; font-size: 28.6px; }
 .sky-admin-panel-heading p { margin: 0; color: var(--muted); font-size: 11px; }
 .sky-admin-form { display: grid; gap: 15px; }
-.sky-admin-form > label, .sky-admin-form-row > label { display: grid; gap: 7px; color: var(--ink); font-size: 12px; font-weight: 700; }
+.sky-admin-form > label, .sky-admin-form-row > label { display: grid; gap: 7px; color: var(--ink); font-size: 15.6px; font-weight: 700; }
 .sky-form-input, .sky-phone-field { width: 100%; min-height: 46px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); background: #fff; font: 500 13px "DM Sans", Arial, sans-serif; }
 .sky-form-input:focus, .sky-phone-field:focus-within { border-color: var(--coffee); outline: 0; box-shadow: 0 0 0 3px rgba(111,78,55,.12); }
 .sky-textarea { min-height: 100px; resize: vertical; }
@@ -246,30 +253,30 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .sky-phone-field > span { padding: 0 13px; border-right: 1px solid var(--line); font-size: 13px; }
 .sky-phone-field input { width: 100%; min-width: 0; min-height: 44px; padding: 0 12px; border: 0; outline: 0; background: transparent; }
 .sky-admin-form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.sky-admin-submit { min-height: 49px; border: 0; border-radius: 12px; color: #fff; background: var(--coffee); font-size: 12px; font-weight: 700; }
+.sky-admin-submit { min-height: 49px; border: 0; border-radius: 12px; color: #fff; background: var(--coffee); font-size: 15.6px; font-weight: 700; }
 .sky-admin-submit:disabled, .sky-admin-delete:disabled { cursor: wait; opacity: .6; }
 .sky-admin-message, .sky-admin-success { margin: 0; padding: 12px; border-radius: 10px; font-size: 12px; line-height: 1.6; }
 .sky-admin-message { color: #7a3027; background: #fff2ef; }
 .sky-admin-success { color: #31583c; background: #edf7ef; }
 .sky-admin-list { margin-top: 30px; }
 .sky-admin-list-heading { display: flex; align-items: center; gap: 10px; margin-bottom: 13px; }
-.sky-admin-list-heading h2 { margin: 0; color: var(--coffee-dark); font-family: "Playfair Display", Georgia, serif; font-size: 23px; }
+.sky-admin-list-heading h2 { margin: 0; color: var(--coffee-dark); font-family: "Playfair Display", Georgia, serif; font-size: 29.9px; font-weight: 700; }
 .sky-admin-list-heading > span { min-width: 24px; padding: 4px 7px; border-radius: 12px; color: var(--coffee-dark); background: var(--cream); text-align: center; font-size: 10px; }
-.sky-admin-empty { padding: 20px; border-radius: 12px; color: var(--muted); background: #fff; font-size: 12px; }
-.sky-admin-listing { padding: 12px; margin-top: 9px; display: flex; align-items: center; gap: 14px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.sky-admin-empty { padding: 20px; border-radius: 12px; color: var(--muted); background: rgba(255,255,255,.78); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); font-size: 12px; }
+.sky-admin-listing { padding: 12px; margin-top: 9px; display: flex; align-items: center; gap: 14px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.78); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
 .sky-admin-listing > img { width: 82px; height: 70px; flex: 0 0 auto; border-radius: 9px; object-fit: cover; }
 .sky-admin-listing-info { min-width: 0; flex: 1; display: grid; gap: 5px; }
 .sky-admin-listing-info strong { overflow: hidden; color: var(--coffee-dark); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
 .sky-admin-listing-info span, .sky-admin-listing-info small { color: var(--muted); font-size: 10px; }
-.sky-admin-delete, .sky-logout-button { min-height: 38px; padding: 0 10px; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 10px; color: var(--coffee-dark); background: #fff; font-size: 10px; white-space: nowrap; }
+.sky-admin-delete, .sky-logout-button { min-height: 38px; padding: 0 10px; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 10px; color: var(--coffee-dark); background: rgba(255,255,255,.82); font-size: 13px; font-weight: 700; white-space: nowrap; }
 .sky-login-panel { width: min(500px, 100%); margin: 10vh auto; }
-.sky-login-panel h1 { font-size: 32px; }
+.sky-login-panel h1 { font-size: 41.6px; }
 
 @media (max-width: 900px) {
   .sky-page { padding-right: 5%; padding-left: 5%; }
   .sky-hero { min-height: 550px; gap: 4%; }
   .sky-hero-visual { height: 410px; }
-  .sky-hero h1 { font-size: clamp(43px, 6vw, 60px); }
+  .sky-hero h1 { font-size: clamp(56px, 7.8vw, 78px); }
   .sky-listing-grid { gap: 14px; }
   .sky-listing-photo { height: 190px; }
   .sky-approach { gap: 6%; }
@@ -278,15 +285,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 @media (max-width: 640px) {
   .sky-page { padding: 0 20px 100px; }
   .sky-header { height: 70px; }
-  .sky-brand { gap: 8px; font-size: 17px; }
+  .sky-brand { gap: 8px; font-size: 22.1px; }
   .sky-brand-mark { width: 34px; height: 34px; }
   .sky-desktop-nav { display: none; }
   .sky-mobile-contact { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--coffee); }
   .sky-hero { min-height: auto; grid-template-columns: 1fr; gap: 29px; padding: 56px 0 67px; }
-  .sky-hero h1 { margin: 20px 0 14px; font-size: clamp(42px, 11vw, 59px); letter-spacing: -1.8px; }
+  .sky-hero h1 { margin: 20px 0 14px; font-size: clamp(54.6px, 14.3vw, 76.7px); letter-spacing: -1.8px; }
   .sky-hero-copy > p { font-size: 12px; }
   .sky-hero-actions { gap: 17px; margin-top: 22px; }
-  .sky-primary-button { min-height: 48px; padding: 0 15px; font-size: 10px; }
+  .sky-primary-button { min-height: 48px; padding: 0 15px; font-size: 13px; }
   .sky-trust-note { margin-top: 23px; font-size: 9px; }
   .sky-hero-visual { height: 320px; margin: 0 5px 0 8px; }
   .sky-photo-label { left: -8px; bottom: 15px; min-width: 190px; padding: 10px 12px; }
@@ -294,20 +301,20 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .sky-scroll-cue { display: none; }
   .sky-listings { padding: 55px 0 58px; }
   .sky-section-heading { align-items: flex-start; flex-direction: column; gap: 15px; }
-  .sky-section-heading h2, .sky-approach h2 { font-size: 34px; }
-  .sky-all-link { font-size: 9px; }
+  .sky-section-heading h2, .sky-approach h2 { font-size: 44.2px; }
+  .sky-all-link { font-size: 11.7px; }
   .sky-filter-row { gap: 7px; margin: 19px 0; }
   .sky-filter-row span { padding: 9px 10px; font-size: 9px; }
   .sky-listing-grid { grid-template-columns: 1fr; gap: 15px; }
   .sky-listing-card { display: grid; grid-template-columns: .9fr 1.1fr; }
   .sky-listing-photo { height: 100%; min-height: 160px; }
   .sky-listing-details { padding: 14px 12px; display: flex; flex-direction: column; justify-content: center; }
-  .sky-listing-details h3 { margin: 8px 0 10px; font-size: 16px; }
+  .sky-listing-details h3 { margin: 8px 0 10px; font-size: 20.8px; }
   .sky-listing-location { font-size: 9px; }
   .sky-price strong { font-size: 12px; }
   .sky-price small { font-size: 8px; }
   .sky-listing-bottom { gap: 5px; }
-  .sky-listing-contact { min-height: 34px; padding: 0 7px; font-size: 8px; }
+  .sky-listing-contact { min-height: 34px; padding: 0 7px; font-size: 10.4px; }
   .sky-listing-note { font-size: 8px; }
   .sky-approach { grid-template-columns: 1fr; gap: 27px; padding: 57px 0; }
   .sky-approach-image { min-height: 270px; }
@@ -315,14 +322,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .sky-approach-copy > p { font-size: 11px; }
   .sky-approach-copy ul { font-size: 9px; }
   .sky-contact { min-height: 260px; padding: 30px 22px; align-items: flex-start; flex-direction: column; justify-content: center; gap: 21px; }
-  .sky-contact h2 { font-size: 39px; }
+  .sky-contact h2 { font-size: 50.7px; }
   .sky-contact-decoration { right: 0; bottom: -48px; font-size: 180px; }
   .sky-footer { min-height: 80px; padding: 8px 0; flex-wrap: wrap; }
   .sky-footer > span { display: none; }
   .sky-footer > small { font-size: 8px; }
   .sky-dock { min-height: 68px; padding: 6px; border-radius: 21px; }
   .sky-dock > a { min-height: 54px; gap: 5px; font-size: 10.4px; }
-  .sky-dock .sky-dock-admin { padding: 0 8px; }
   .sky-admin-panel { padding: 18px 14px; }
   .sky-admin-form-row { grid-template-columns: 1fr; }
   .sky-admin-listing { gap: 8px; padding: 9px; }
@@ -336,5 +342,5 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; }
-  .sky-dock { animation: none; }
+  .sky-dock, .sky-page, .sky-admin-page { animation: none; }
 }

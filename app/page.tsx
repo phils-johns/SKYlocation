@@ -189,14 +189,13 @@ export default async function HomePage() {
           <span>SKY<span>-location</span></span>
         </a>
         <span>Des clés pour vous sentir chez vous.</span>
-        <small>© {new Date().getFullYear()} SKY-location · Togo <a href="/admin">Administration</a></small>
+        <small>© {new Date().getFullYear()} SKY-location · Togo</small>
       </footer>
 
       <nav className="sky-dock" aria-label="Navigation rapide">
         <a className="sky-dock-current" href="#accueil"><span />Accueil</a>
         <a href="#logements">Logements</a>
         <a href="#engagements">L’agence</a>
-        <a className="sky-dock-admin" href="/admin" aria-label="Administration SKY-location">Admin <ArrowUpRight size={14} /></a>
       </nav>
     </main>
   );
