@@ -207,6 +207,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .sky-contact-decoration { position: absolute; right: 22%; bottom: -96px; color: rgba(255,255,255,.045); font-family: "Playfair Display", Georgia, serif; font-size: 230px; line-height: 1; }
 .sky-footer { min-height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .sky-footer > span, .sky-footer > small { color: var(--muted); font-size: 9px; }
+.sky-footer-admin { margin-left: 12px; color: #fff; opacity: .24; transition: opacity .2s; }
+.sky-footer-admin:hover, .sky-footer-admin:focus-visible { opacity: 1; }
 .sky-dock { position: fixed; z-index: 30; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(600px, calc(100% - 24px)); min-height: 73px; padding: 9px; display: flex; align-items: center; gap: 5px; overflow: hidden; border: 1px solid rgba(255,255,255,.55); border-radius: 24px; background: linear-gradient(120deg, rgba(78,54,39,.82), rgba(179,179,179,.76), rgba(136,123,101,.82), rgba(78,54,39,.82)); background-size: 300% 300%; animation: sky-dock-gradient 16s ease-in-out infinite; backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%); box-shadow: 0 14px 38px rgba(35,28,20,.24); }
 .sky-dock > a { min-height: 52px; flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px; border-radius: 16px; color: var(--coffee-dark); background: rgba(255,255,255,.82); font-size: 13px; font-weight: 700; white-space: nowrap; }
 .sky-dock .sky-dock-current { color: #fff; background: rgba(75,54,33,.96); }
