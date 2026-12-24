@@ -46,7 +46,6 @@ create table if not exists public.sky_location_listings (
   image_url text not null,
   image_path text not null unique,
   is_published boolean not null default true,
-  is_available boolean not null default true,
   created_at timestamptz not null default now()
 );
 
@@ -57,9 +56,6 @@ alter table public.sky_location_listings
 alter table public.sky_location_listings
   add column if not exists rental_period text not null default 'month'
     check (rental_period in ('hour', 'day', 'month'));
-
-alter table public.sky_location_listings
-  add column if not exists is_available boolean not null default true;
 
 create index if not exists sky_location_listings_published_created_idx
   on public.sky_location_listings (is_published, created_at desc);

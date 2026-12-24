@@ -11,7 +11,7 @@ cp .env.example .env.local
 ```
 
 Renseignez les variables Supabase dans `.env.local`, puis exécutez `supabase/sky_location.sql` dans le SQL Editor du projet Supabase configuré.
-Si le catalogue existait déjà, relancez le script : il ajoute les champs de type, de période et de disponibilité, en conservant les anciennes annonces comme logements disponibles loués au mois.
+Si le catalogue existait déjà, relancez le script : il ajoute les champs de type d’annonce et de période, en conservant les anciennes annonces comme logements loués au mois.
 
 ```bash
 npm run dev
@@ -38,7 +38,7 @@ Remplacez l’adresse par celle du compte à autoriser. Aucun compte n’obtient
 
 ## Données isolées
 
-SKY-location utilise sa propre table `sky_location_listings` et son bucket public `sky-location-listings`. Le tableau de bord permet de publier des chambres ou des voitures à l’heure, à la journée ou au mois, et de modifier pour chaque annonce le lieu, le tarif et la disponibilité. Les annonces indisponibles restent visibles avec leur statut, sans possibilité de réservation. Les annonces CY-rent ne sont ni affichées ni modifiées par cette application. Les règles SQL réservent les actions d’administration aux comptes actifs dont le rôle est `admin`.
+SKY-location utilise sa propre table `sky_location_listings` et son bucket public `sky-location-listings`. Le tableau de bord permet de publier des chambres ou des voitures à l’heure, à la journée ou au mois. Les annonces CY-rent ne sont ni affichées ni modifiées par cette application. Les règles SQL réservent les actions d’administration aux comptes actifs dont le rôle est `admin`.
 
 Variables requises :
 
