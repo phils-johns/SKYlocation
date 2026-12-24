@@ -61,17 +61,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   letter-spacing: -.7px;
 }
 .sky-brand > span:last-child > span { color: var(--coffee); }
-.sky-brand-mark {
-  width: 38px;
-  height: 38px;
-  display: grid;
-  place-items: center;
-  border-radius: 12px;
-  color: #fff;
-  background: var(--coffee);
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 21px;
-}
+.sky-brand-mark { width: 42px; height: 42px; flex: 0 0 auto; display: block; border-radius: 9px; background: #fff; object-fit: contain; }
 .sky-desktop-nav { display: flex; align-items: center; gap: clamp(24px, 4vw, 58px); }
 .sky-desktop-nav > a { color: var(--muted); font-size: 15.6px; font-weight: 700; }
 .sky-desktop-nav .sky-contact-link { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); font-weight: 700; }
@@ -229,6 +219,22 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   50% { background-position: 100% 50%; }
 }
 
+.sky-install-gate { position: fixed; z-index: 1000; inset: 0; display: grid; place-items: center; overflow-y: auto; padding: 24px; background: var(--theme-gradient); background-size: 300% 300%; animation: sky-page-gradient 24s ease-in-out infinite; }
+.sky-install-card { width: min(540px, 100%); padding: clamp(24px, 5vw, 42px); border: 1px solid rgba(255,255,255,.75); border-radius: 24px; background: rgba(255,255,255,.84); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); box-shadow: 0 20px 60px rgba(48,38,31,.18); }
+.sky-install-logo { width: 88px; height: 88px; margin-bottom: 20px; border-radius: 16px; object-fit: contain; background: #fff; }
+.sky-install-card h1 { margin: 14px 0; color: var(--coffee-dark); font-family: "Playfair Display", Georgia, serif; font-size: clamp(32px, 6vw, 44px); font-weight: 700; line-height: 1.12; }
+.sky-install-card > p { color: var(--muted); font-size: 15px; line-height: 1.7; }
+.sky-install-instructions { margin: 22px 0; padding: 17px; border: 1px solid var(--line); border-radius: 14px; background: rgba(247,242,234,.86); }
+.sky-install-instructions strong { color: var(--coffee-dark); font-size: 16px; font-weight: 700; }
+.sky-install-instructions p { margin: 8px 0 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.sky-install-button { width: 100%; min-height: 54px; border: 0; border-radius: 13px; color: #fff; background: var(--coffee); font-size: 17px; font-weight: 700; }
+.sky-install-button:hover { background: var(--coffee-dark); }
+.sky-install-button:disabled { cursor: wait; opacity: .65; }
+.sky-install-status, .sky-install-error { padding: 12px; border-radius: 10px; font-size: 13px !important; }
+.sky-install-status { color: #31583c !important; background: #edf7ef; }
+.sky-install-error { color: #7a3027 !important; background: #fff2ef; }
+.sky-install-card .sky-install-note { margin-top: 22px; font-size: 12px; }
+
 .sky-admin-page { min-height: 100vh; padding: 0 20px 60px; background: var(--theme-gradient); background-size: 300% 300%; animation: sky-page-gradient 24s ease-in-out infinite; }
 .sky-admin-header { height: 76px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
 .sky-admin-public-link { color: var(--coffee); font-size: 15.6px; font-weight: 700; }
@@ -342,5 +348,5 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; }
-  .sky-dock, .sky-page, .sky-admin-page { animation: none; }
+  .sky-dock, .sky-page, .sky-admin-page, .sky-install-gate { animation: none; }
 }

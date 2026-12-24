@@ -1,12 +1,20 @@
 import type { Metadata, Viewport } from "next";
+import { InstallGate } from "./install-gate";
 import "./styles.css";
 
 export const metadata: Metadata = {
   title: "SKY-location | Votre prochain chez-vous",
   description: "Découvrez des logements sélectionnés avec soin à Lomé et ses environs.",
   applicationName: "SKY-location",
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    title: "SKY-location",
+    statusBarStyle: "default",
+  },
   icons: {
-    icon: "/favicon.svg",
+    icon: [{ url: "/SKYlocation.png", sizes: "640x640", type: "image/png" }],
+    apple: [{ url: "/SKYlocation.png", sizes: "640x640", type: "image/png" }],
   },
 };
 
@@ -23,7 +31,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr">
-      <body>{children}</body>
+      <body><InstallGate>{children}</InstallGate></body>
     </html>
   );
 }

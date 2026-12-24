@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
@@ -64,7 +65,7 @@ export default function AdminLoginPage() {
     <main className="sky-admin-page">
       <header className="sky-admin-header">
         <Link className="sky-brand" href="/" aria-label="Accueil SKY-location">
-          <span className="sky-brand-mark">S</span>
+          <Image className="sky-brand-mark" src="/SKYlocation.png" alt="" width={42} height={42} />
           <span>SKY<span>-location</span></span>
         </Link>
         <Link className="sky-admin-public-link" href="/">Retour à la vitrine</Link>

@@ -47,7 +47,7 @@ export default async function HomePage() {
     <main className="sky-page">
       <header className="sky-header">
         <a className="sky-brand" href="#accueil" aria-label="SKY-location, accueil">
-          <span className="sky-brand-mark">S</span>
+          <Image className="sky-brand-mark" src="/SKYlocation.png" alt="" width={42} height={42} priority />
           <span>SKY<span>-location</span></span>
         </a>
         <nav className="sky-desktop-nav" aria-label="Navigation principale">
@@ -185,7 +185,7 @@ export default async function HomePage() {
 
       <footer className="sky-footer">
         <a className="sky-brand" href="#accueil" aria-label="SKY-location, accueil">
-          <span className="sky-brand-mark">S</span>
+          <Image className="sky-brand-mark" src="/SKYlocation.png" alt="" width={42} height={42} />
           <span>SKY<span>-location</span></span>
         </a>
         <span>Des clés pour vous sentir chez vous.</span>

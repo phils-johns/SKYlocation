@@ -18,6 +18,10 @@ npm run dev
 
 La vitrine est disponible à `/` et l’administration à `/admin`. Les administrateurs se connectent avec leur numéro togolais et leur PIN existants.
 
+## Installation de l’application
+
+La première visite est bloquée par un écran d’installation jusqu’à ce que le navigateur confirme l’installation ou que SKY-location soit ouvert depuis son icône installée. L’application utilise le logo `public/SKYlocation.png`, un manifeste et un service worker. En production, le site doit être servi en HTTPS ; sur iPhone et iPad, l’installation se fait depuis le menu Partager de Safari.
+
 Le script SQL crée une table `profiles` minimale si elle n’existe pas. Après avoir créé ou identifié le compte dans Supabase Authentication, accordez explicitement l’accès administrateur à son profil dans le SQL Editor :
 
 ```sql
