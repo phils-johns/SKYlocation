@@ -212,11 +212,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .sky-footer { min-height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .sky-footer > span, .sky-footer > small { color: var(--muted); font-size: 9px; }
 .sky-footer > small a { margin-left: 12px; color: var(--coffee); }
-.sky-dock { position: fixed; z-index: 30; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(540px, calc(100% - 24px)); min-height: 65px; padding: 8px; display: flex; align-items: center; gap: 4px; border: 1px solid rgba(255,255,255,.8); border-radius: 22px; background: rgba(255,255,255,.9); backdrop-filter: blur(20px); box-shadow: var(--shadow); }
-.sky-dock > a { min-height: 45px; flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px; border-radius: 15px; color: var(--muted); font-size: 10px; white-space: nowrap; }
-.sky-dock .sky-dock-current { color: var(--coffee-dark); background: var(--cream); }
-.sky-dock-current > span { width: 6px; height: 6px; border-radius: 50%; background: var(--coffee); }
-.sky-dock .sky-dock-admin { flex: 0 0 auto; padding: 0 12px; border-left: 1px solid var(--line); color: var(--coffee); font-weight: 700; }
+.sky-dock { position: fixed; z-index: 30; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(600px, calc(100% - 24px)); min-height: 73px; padding: 9px; display: flex; align-items: center; gap: 5px; overflow: hidden; border: 1px solid rgba(255,255,255,.55); border-radius: 24px; background: linear-gradient(120deg, rgba(78,54,39,.82), rgba(179,179,179,.76), rgba(136,123,101,.82), rgba(78,54,39,.82)); background-size: 300% 300%; animation: sky-dock-gradient 16s ease-in-out infinite; backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%); box-shadow: 0 14px 38px rgba(35,28,20,.24); }
+.sky-dock > a { min-height: 52px; flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px; border-radius: 16px; color: var(--coffee-dark); background: rgba(255,255,255,.82); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.sky-dock .sky-dock-current { color: #fff; background: rgba(75,54,33,.96); }
+.sky-dock-current > span { width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+.sky-dock .sky-dock-admin { flex: 0 0 auto; padding: 0 12px; color: var(--coffee-dark); font-weight: 700; }
+@keyframes sky-dock-gradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
 
 .sky-admin-page { min-height: 100vh; padding: 0 20px 60px; background: #fcfaf7; }
 .sky-admin-header { height: 76px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
@@ -316,8 +320,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .sky-footer { min-height: 80px; padding: 8px 0; flex-wrap: wrap; }
   .sky-footer > span { display: none; }
   .sky-footer > small { font-size: 8px; }
-  .sky-dock { min-height: 60px; padding: 6px; border-radius: 20px; }
-  .sky-dock > a { min-height: 43px; gap: 5px; font-size: 8px; }
+  .sky-dock { min-height: 68px; padding: 6px; border-radius: 21px; }
+  .sky-dock > a { min-height: 54px; gap: 5px; font-size: 10.4px; }
   .sky-dock .sky-dock-admin { padding: 0 8px; }
   .sky-admin-panel { padding: 18px 14px; }
   .sky-admin-form-row { grid-template-columns: 1fr; }
@@ -332,4 +336,5 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; }
+  .sky-dock { animation: none; }
 }

@@ -1,5 +1,21 @@
 begin;
 
+create table if not exists public.profiles (
+  id uuid primary key references auth.users (id) on delete cascade,
+  role text not null default 'user',
+  is_active boolean not null default false
+);
+
+alter table public.profiles enable row level security;
+revoke all on public.profiles from public, anon, authenticated;
+grant select on public.profiles to authenticated;
+
+drop policy if exists "Users can read their own SKY-location profile" on public.profiles;
+create policy "Users can read their own SKY-location profile"
+on public.profiles
+for select to authenticated
+using (id = auth.uid());
+
 create or replace function public.is_sky_location_admin()
 returns boolean
 language sql

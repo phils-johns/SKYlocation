@@ -10,13 +10,26 @@ npm install
 cp .env.example .env.local
 ```
 
-Renseignez les variables Supabase dans `.env.local`, puis exécutez `supabase/sky_location.sql` dans le SQL Editor du même projet Supabase qui contient la table `profiles`.
+Renseignez les variables Supabase dans `.env.local`, puis exécutez `supabase/sky_location.sql` dans le SQL Editor du projet Supabase configuré.
 
 ```bash
 npm run dev
 ```
 
 La vitrine est disponible à `/` et l’administration à `/admin`. Les administrateurs se connectent avec leur numéro togolais et leur PIN existants.
+
+Le script SQL crée une table `profiles` minimale si elle n’existe pas. Après avoir créé ou identifié le compte dans Supabase Authentication, accordez explicitement l’accès administrateur à son profil dans le SQL Editor :
+
+```sql
+insert into public.profiles (id, role, is_active)
+select id, 'admin', true
+from auth.users
+where email = '22890123456@users.cytrade.app'
+on conflict (id) do update
+set role = 'admin', is_active = true;
+```
+
+Remplacez l’adresse par celle du compte à autoriser. Aucun compte n’obtient le rôle administrateur automatiquement.
 
 ## Données isolées
 
