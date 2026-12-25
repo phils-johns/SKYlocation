@@ -346,7 +346,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .sky-admin-form-row { grid-template-columns: 1fr; }
   .sky-admin-listing { gap: 8px; padding: 9px; }
   .sky-admin-listing > img { width: 58px; height: 60px; }
-  .sky-admin-delete { min-height: 36px; padding: 0 7px; font-size: 0; }
+  .sky-admin-delete { min-height: 36px; padding: 0 7px; font-size: 10px; }
   .sky-admin-delete svg { width: 17px; height: 17px; }
   .sky-admin-listing-info strong { font-size: 10px; }
   .sky-admin-listing-info span, .sky-admin-listing-info small { font-size: 9px; }
