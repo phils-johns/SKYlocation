@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ImagePlus, Trash2 } from "lucide-react";
+import { ImagePlus, Pencil, Trash2, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { createClient } from "../../lib/supabase/client";
@@ -31,10 +31,11 @@ export function ListingsManager({ listings }: { listings: Listing[] }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [deletingId, setDeletingId] = useState("");
+  const [editingListing, setEditingListing] = useState<Listing | null>(null);
   const [message, setMessage] = useState("");
   const [success, setSuccess] = useState("");
 
-  async function addListing(event: FormEvent<HTMLFormElement>) {
+  async function saveListing(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setMessage("");
     setSuccess("");
@@ -50,8 +51,10 @@ export function ListingsManager({ listings }: { listings: Listing[] }) {
     const image = values.get("image");
 
     if (listingType !== "room" && listingType !== "car") {
-      setMessage("Choisissez un type d’annonce valide.");
-      return;
+      if (!(editingListing && listingType === "property")) {
+        setMessage("Choisissez un type d’annonce valide.");
+        return;
+      }
     }
     if (rentalPeriod !== "hour" && rentalPeriod !== "day" && rentalPeriod !== "month") {
       setMessage("Choisissez une période de location valide.");
@@ -65,11 +68,15 @@ export function ListingsManager({ listings }: { listings: Listing[] }) {
       setMessage("Le tarif doit être un nombre entier positif en FCFA.");
       return;
     }
-    if (!(image instanceof File) || image.size === 0) {
+    if (!(image instanceof File)) {
+      setMessage("Le fichier photo est invalide.");
+      return;
+    }
+    if (!editingListing && image.size === 0) {
       setMessage("Choisissez une photo de l’annonce.");
       return;
     }
-    if (!allowedImageTypes.has(image.type)) {
+    if (image.size > 0 && !allowedImageTypes.has(image.type)) {
       setMessage("Utilisez une image au format JPG, PNG ou WEBP.");
       return;
     }
@@ -80,51 +87,103 @@ export function ListingsManager({ listings }: { listings: Listing[] }) {
 
     setBusy(true);
     try {
-      const extension = allowedImageTypes.get(image.type);
-      if (!extension) {
-        setMessage("Le format de cette image n’est pas pris en charge.");
-        return;
-      }
-
       const supabase = createClient();
-      const imagePath = `${crypto.randomUUID()}.${extension}`;
-      const { error: uploadError } = await supabase.storage
-        .from(IMAGE_BUCKET)
-        .upload(imagePath, image, { contentType: image.type, cacheControl: "3600", upsert: false });
+      let imagePath: string | undefined;
+      let imageUrl: string | undefined;
 
-      if (uploadError) {
-        setMessage(`La photo n’a pas pu être envoyée : ${uploadError.message}`);
-        return;
+      if (image.size > 0) {
+        const extension = allowedImageTypes.get(image.type);
+        if (!extension) {
+          setMessage("Le format de cette image n’est pas pris en charge.");
+          return;
+        }
+
+        imagePath = `${crypto.randomUUID()}.${extension}`;
+        const { error: uploadError } = await supabase.storage
+          .from(IMAGE_BUCKET)
+          .upload(imagePath, image, { contentType: image.type, cacheControl: "3600", upsert: false });
+
+        if (uploadError) {
+          setMessage(`La photo n’a pas pu être envoyée : ${uploadError.message}`);
+          return;
+        }
+
+        imageUrl = supabase.storage.from(IMAGE_BUCKET).getPublicUrl(imagePath).data.publicUrl;
       }
 
-      const imageUrl = supabase.storage.from(IMAGE_BUCKET).getPublicUrl(imagePath).data.publicUrl;
-      const { error: insertError } = await supabase.from("sky_location_listings").insert({
+      const listingData = {
         title,
         description,
         location,
         listing_type: listingType,
         rental_period: rentalPeriod,
         price_fcfa: price,
-        image_url: imageUrl,
-        image_path: imagePath,
-        is_published: true,
-      });
+        ...(imagePath && imageUrl ? { image_path: imagePath, image_url: imageUrl } : {}),
+      };
 
-      if (insertError) {
-        const { error: cleanupError } = await supabase.storage.from(IMAGE_BUCKET).remove([imagePath]);
-        const cleanupNote = cleanupError ? " La photo temporaire n’a pas pu être supprimée." : "";
-        setMessage(`L’annonce n’a pas pu être enregistrée : ${insertError.message}.${cleanupNote}`);
-        return;
+      if (editingListing) {
+        const { error: updateError } = await supabase
+          .from("sky_location_listings")
+          .update(listingData)
+          .eq("id", editingListing.id);
+
+        if (updateError) {
+          const cleanupError = imagePath
+            ? (await supabase.storage.from(IMAGE_BUCKET).remove([imagePath])).error
+            : null;
+          setMessage(`L’annonce n’a pas pu être modifiée : ${updateError.message}.${cleanupError ? " La nouvelle photo temporaire n’a pas pu être supprimée." : ""}`);
+          return;
+        }
+
+        const cleanupError = imagePath
+          ? (await supabase.storage.from(IMAGE_BUCKET).remove([editingListing.image_path])).error
+          : null;
+        form.reset();
+        setEditingListing(null);
+        setSuccess(cleanupError
+          ? "Annonce modifiée. L’ancienne photo n’a pas pu être supprimée du stockage."
+          : "Annonce modifiée.");
+      } else {
+        if (!imagePath || !imageUrl) {
+          setMessage("Choisissez une photo de l’annonce.");
+          return;
+        }
+
+        const { error: insertError } = await supabase.from("sky_location_listings").insert({
+          ...listingData,
+          image_url: imageUrl,
+          image_path: imagePath,
+          is_published: true,
+        });
+
+        if (insertError) {
+          const { error: cleanupError } = await supabase.storage.from(IMAGE_BUCKET).remove([imagePath]);
+          const cleanupNote = cleanupError ? " La photo temporaire n’a pas pu être supprimée." : "";
+          setMessage(`L’annonce n’a pas pu être enregistrée : ${insertError.message}.${cleanupNote}`);
+          return;
+        }
+
+        form.reset();
+        setSuccess(`${listingTypeLabels[listingType]} publiée sur SKY-location.`);
       }
 
-      form.reset();
-      setSuccess(`${listingTypeLabels[listingType]} publiée sur SKY-location.`);
       router.refresh();
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Une erreur est survenue pendant l’enregistrement.");
     } finally {
       setBusy(false);
     }
+  }
+
+  function startEditing(listing: Listing) {
+    setMessage("");
+    setSuccess("");
+    setEditingListing(listing);
+  }
+
+  function cancelEditing() {
+    setMessage("");
+    setEditingListing(null);
   }
 
   async function deleteListing(listing: Listing) {
@@ -146,6 +205,7 @@ export function ListingsManager({ listings }: { listings: Listing[] }) {
       }
 
       const { error: imageError } = await supabase.storage.from(IMAGE_BUCKET).remove([listing.image_path]);
+      if (editingListing?.id === listing.id) setEditingListing(null);
       setSuccess(imageError
         ? "Annonce supprimée. La photo n’a pas pu être supprimée du stockage."
         : "Annonce supprimée.");
@@ -162,28 +222,36 @@ export function ListingsManager({ listings }: { listings: Listing[] }) {
       <section className="sky-admin-panel">
         <div className="sky-admin-panel-heading">
           <span className="sky-admin-icon"><ImagePlus size={19} /></span>
-          <div><h2>Ajouter une annonce</h2><p>Publiez une chambre ou une voiture avec son tarif de location.</p></div>
+          <div>
+            <h2>{editingListing ? "Modifier une annonce" : "Ajouter une annonce"}</h2>
+            <p>{editingListing ? "Modifiez les informations puis enregistrez." : "Publiez une chambre ou une voiture avec son tarif de location."}</p>
+          </div>
         </div>
-        <form className="sky-admin-form" onSubmit={(event) => void addListing(event)}>
+        <form
+          className="sky-admin-form"
+          key={editingListing?.id ?? "new"}
+          onSubmit={(event) => void saveListing(event)}
+        >
           <label>
             Titre de l’annonce
-            <input className="sky-form-input" name="title" type="text" minLength={3} maxLength={100} placeholder="Ex. Chambre à Agoè ou Toyota Corolla" required />
+            <input className="sky-form-input" name="title" type="text" minLength={3} maxLength={100} defaultValue={editingListing?.title ?? ""} placeholder="Ex. Chambre à Agoè ou Toyota Corolla" required />
           </label>
           <label>
             Description
-            <textarea className="sky-form-input sky-textarea" name="description" rows={4} minLength={10} maxLength={1200} placeholder="Décrivez la chambre ou le véhicule, ses équipements et ses conditions de location." required />
+            <textarea className="sky-form-input sky-textarea" name="description" rows={4} minLength={10} maxLength={1200} defaultValue={editingListing?.description ?? ""} placeholder="Décrivez la chambre ou le véhicule, ses équipements et ses conditions de location." required />
           </label>
           <div className="sky-admin-form-row">
             <label>
               Type d’annonce
-              <select className="sky-form-input" name="listing_type" defaultValue="room" required>
+              <select className="sky-form-input" name="listing_type" defaultValue={editingListing?.listing_type ?? "room"} required>
+                {editingListing?.listing_type === "property" && <option value="property">Logement</option>}
                 <option value="room">Chambre</option>
                 <option value="car">Voiture</option>
               </select>
             </label>
             <label>
               Période de location
-              <select className="sky-form-input" name="rental_period" defaultValue="month" required>
+              <select className="sky-form-input" name="rental_period" defaultValue={editingListing?.rental_period ?? "month"} required>
                 <option value="hour">À l’heure</option>
                 <option value="day">À la journée</option>
                 <option value="month">Au mois</option>
@@ -193,22 +261,35 @@ export function ListingsManager({ listings }: { listings: Listing[] }) {
           <div className="sky-admin-form-row">
             <label>
               Lieu
-              <input className="sky-form-input" name="location" type="text" minLength={2} maxLength={120} placeholder="Ex. Agoè, Lomé" required />
+              <input className="sky-form-input" name="location" type="text" minLength={2} maxLength={120} defaultValue={editingListing?.location ?? ""} placeholder="Ex. Agoè, Lomé" required />
             </label>
             <label>
               Tarif (FCFA)
-              <input className="sky-form-input" name="price" type="number" min={1} step={1} inputMode="numeric" placeholder="180000" required />
+              <input className="sky-form-input" name="price" type="number" min={1} step={1} inputMode="numeric" defaultValue={editingListing?.price_fcfa ?? ""} placeholder="180000" required />
             </label>
           </div>
+          {editingListing && (
+            <div className="sky-admin-current-image">
+              <Image src={editingListing.image_url} alt="" width={82} height={70} unoptimized />
+              <span>Photo actuelle. Choisissez un nouveau fichier pour la remplacer.</span>
+            </div>
+          )}
           <label>
-            Photo de l’annonce (JPG, PNG ou WEBP · 5 Mo maximum)
-            <input className="sky-form-input sky-file-input" name="image" type="file" accept="image/jpeg,image/png,image/webp" required />
+            {editingListing ? "Nouvelle photo (facultatif · JPG, PNG ou WEBP · 5 Mo maximum)" : "Photo de l’annonce (JPG, PNG ou WEBP · 5 Mo maximum)"}
+            <input className="sky-form-input sky-file-input" name="image" type="file" accept="image/jpeg,image/png,image/webp" required={!editingListing} />
           </label>
           {message && <p className="sky-admin-message" role="alert">{message}</p>}
           {success && <p className="sky-admin-success" role="status">{success}</p>}
-          <button className="sky-admin-submit" type="submit" disabled={busy}>
-            {busy ? "Publication en cours…" : "Publier l’annonce"}
-          </button>
+          <div className="sky-admin-form-actions">
+            <button className="sky-admin-submit" type="submit" disabled={busy || Boolean(deletingId)}>
+              {busy ? "Enregistrement…" : editingListing ? "Enregistrer les modifications" : "Publier l’annonce"}
+            </button>
+            {editingListing && (
+              <button className="sky-admin-delete" type="button" onClick={cancelEditing} disabled={busy}>
+                <X size={17} />Annuler
+              </button>
+            )}
+          </div>
         </form>
       </section>
 
@@ -231,8 +312,17 @@ export function ListingsManager({ listings }: { listings: Listing[] }) {
               <button
                 className="sky-admin-delete"
                 type="button"
+                onClick={() => startEditing(listing)}
+                disabled={Boolean(deletingId) || busy}
+                aria-label={`Modifier ${listing.title}`}
+              >
+                <Pencil size={17} />Modifier
+              </button>
+              <button
+                className="sky-admin-delete"
+                type="button"
                 onClick={() => void deleteListing(listing)}
-                disabled={Boolean(deletingId)}
+                disabled={Boolean(deletingId) || busy}
                 aria-label={`Supprimer ${listing.title}`}
               >
                 <Trash2 size={17} />{deletingId === listing.id ? "Suppression…" : "Supprimer"}

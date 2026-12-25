@@ -258,11 +258,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .sky-form-input:focus, .sky-phone-field:focus-within { border-color: var(--coffee); outline: 0; box-shadow: 0 0 0 3px rgba(111,78,55,.12); }
 .sky-textarea { min-height: 100px; resize: vertical; }
 .sky-file-input { padding: 8px; font-size: 11px; }
+.sky-admin-current-image { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 12px; }
+.sky-admin-current-image img { width: 82px; height: 70px; flex: 0 0 auto; border-radius: 9px; object-fit: cover; }
 .sky-phone-field { display: flex; align-items: center; padding: 0; }
 .sky-phone-field > span { padding: 0 13px; border-right: 1px solid var(--line); font-size: 13px; }
 .sky-phone-field input { width: 100%; min-width: 0; min-height: 44px; padding: 0 12px; border: 0; outline: 0; background: transparent; }
 .sky-admin-form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .sky-admin-submit { min-height: 49px; border: 0; border-radius: 12px; color: #fff; background: var(--coffee); font-size: 15.6px; font-weight: 700; }
+.sky-admin-form-actions { display: flex; gap: 10px; }
+.sky-admin-form-actions > .sky-admin-submit { flex: 1; }
 .sky-admin-submit:disabled, .sky-admin-delete:disabled { cursor: wait; opacity: .6; }
 .sky-admin-message, .sky-admin-success { margin: 0; padding: 12px; border-radius: 10px; font-size: 12px; line-height: 1.6; }
 .sky-admin-message { color: #7a3027; background: #fff2ef; }
