@@ -45,18 +45,22 @@ export function ListingsManager({ listings }: { listings: Listing[] }) {
     const title = String(values.get("title") ?? "").trim();
     const description = String(values.get("description") ?? "").trim();
     const location = String(values.get("location") ?? "").trim();
-    const listingType = values.get("listing_type");
-    const rentalPeriod = values.get("rental_period");
+    const rawListingType = values.get("listing_type");
+    const listingType = rawListingType === "property" || rawListingType === "room" || rawListingType === "car"
+      ? rawListingType
+      : null;
+    const rawRentalPeriod = values.get("rental_period");
+    const rentalPeriod = rawRentalPeriod === "hour" || rawRentalPeriod === "day" || rawRentalPeriod === "month"
+      ? rawRentalPeriod
+      : null;
     const price = Number(values.get("price"));
     const image = values.get("image");
 
-    if (listingType !== "room" && listingType !== "car") {
-      if (!(editingListing && listingType === "property")) {
-        setMessage("Choisissez un type d’annonce valide.");
-        return;
-      }
+    if (!listingType || (listingType === "property" && editingListing?.listing_type !== "property")) {
+      setMessage("Choisissez un type d’annonce valide.");
+      return;
     }
-    if (rentalPeriod !== "hour" && rentalPeriod !== "day" && rentalPeriod !== "month") {
+    if (!rentalPeriod) {
       setMessage("Choisissez une période de location valide.");
       return;
     }
@@ -111,7 +115,7 @@ export function ListingsManager({ listings }: { listings: Listing[] }) {
         imageUrl = supabase.storage.from(IMAGE_BUCKET).getPublicUrl(imagePath).data.publicUrl;
       }
 
-      const listingData = {
+      const listingData: Database["public"]["Tables"]["sky_location_listings"]["Update"] = {
         title,
         description,
         location,
