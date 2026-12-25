@@ -12,8 +12,21 @@ export async function createClient() {
       getAll() {
         return cookieStore.getAll();
       },
-      setAll() {
-        // Supabase session cookies are refreshed and persisted in proxy.ts.
+      setAll(cookiesToSet) {
+        try {
+          for (const { name, value, options } of cookiesToSet) {
+            cookieStore.set(name, value, options);
+          }
+        } catch (error) {
+          if (
+            error instanceof Error &&
+            error.message.startsWith("Cookies can only be modified in a Server Action or Route Handler.")
+          ) {
+            return;
+          }
+
+          throw error;
+        }
       },
     },
   });

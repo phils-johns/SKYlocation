@@ -100,19 +100,8 @@ export function InstallGate({ children }: { children: ReactNode }) {
     }
   }
 
-<<<<<<< HEAD
   const isAdminPath = pathname === "/admin" || pathname.startsWith("/admin/");
-  if (installed || isAdminPath) {
-    return (
-      <>
-        {children}
-        {launching && <LoadingScreen launch />}
-      </>
-    );
-  }
-=======
-  if (installed) return children;
->>>>>>> 3aece17360f962fd7f8eb80cdf105a73daafb27f
+  if (installed || isAdminPath) return children;
 
   const instructions = {
     ios: "Dans Safari, touchez Partager, puis « Sur l’écran d’accueil » et « Ajouter ». Rouvrez ensuite SKY-location depuis son icône.",
