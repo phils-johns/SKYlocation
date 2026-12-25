@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "../../lib/supabase/server";
@@ -107,7 +106,7 @@ function AdminHeader() {
   return (
     <header className="sky-admin-header">
       <Link className="sky-brand" href="/" aria-label="Accueil SKY-location">
-        <Image className="sky-brand-mark" src="/SKYlocation.png" alt="" width={42} height={42} />
+        <span className="sky-brand-mark" aria-hidden="true" />
         <span>SKY<span>-location</span></span>
       </Link>
       <Link className="sky-admin-public-link" href="/">Voir la vitrine <span aria-hidden="true">↗</span></Link>

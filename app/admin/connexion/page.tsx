@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
@@ -65,7 +64,7 @@ export default function AdminLoginPage() {
     <main className="sky-admin-page">
       <header className="sky-admin-header">
         <Link className="sky-brand" href="/" aria-label="Accueil SKY-location">
-          <Image className="sky-brand-mark" src="/SKYlocation.png" alt="" width={42} height={42} />
+          <span className="sky-brand-mark" aria-hidden="true" />
           <span>SKY<span>-location</span></span>
         </Link>
         <Link className="sky-admin-public-link" href="/">Retour à la vitrine</Link>
@@ -88,6 +87,7 @@ export default function AdminLoginPage() {
           </label>
           {message && <p className="sky-admin-message" role="alert">{message}</p>}
           <button className="sky-admin-submit" type="submit" disabled={busy}>
+            {busy && <span className="sky-spinner" aria-hidden="true" />}
             {busy ? "Connexion…" : "Se connecter"}
           </button>
         </form>

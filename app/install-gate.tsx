@@ -113,9 +113,10 @@ export function InstallGate({ children }: { children: ReactNode }) {
   return (
     <main className="sky-install-gate" aria-labelledby="sky-install-title">
       <section className="sky-install-card" role="dialog" aria-modal="true" aria-labelledby="sky-install-title">
-        <Image className="sky-install-logo" src="/SKYlocation.png" alt="" width={88} height={88} priority />
+        <Image className="sky-install-logo" src="/Main.png" alt="SKY-location — Votre prochain chez-vous" width={220} height={220} priority />
         <span className="sky-overline">SKY-location · votre prochain chez-vous</span>
         <h1 id="sky-install-title">{ready ? "Installez l’application pour continuer." : "Vérification de l’installation…"}</h1>
+        {!ready && <span className="sky-spinner" role="status" aria-label="Vérification en cours" />}
         <p>L’installation est nécessaire avant de pouvoir explorer les logements.</p>
         <div className="sky-install-instructions">
           <strong>Comment l’installer</strong>
@@ -123,6 +124,7 @@ export function InstallGate({ children }: { children: ReactNode }) {
         </div>
         {installPrompt && (
           <button className="sky-install-button" type="button" onClick={() => void installApp()} disabled={installing}>
+            {installing && <span className="sky-spinner" aria-hidden="true" />}
             {installing ? "Installation en cours…" : "Installer SKY-location"}
           </button>
         )}

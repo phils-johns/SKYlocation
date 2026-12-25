@@ -1,5 +1,5 @@
-const CACHE_NAME = "sky-location-shell-v1";
-const SHELL_ASSETS = ["/manifest.webmanifest", "/SKYlocation.png", "/favicon.svg", "/app-icon-192.svg", "/app-icon-512.svg"];
+const CACHE_NAME = "sky-location-shell-v3";
+const SHELL_ASSETS = ["/manifest.webmanifest", "/Main.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

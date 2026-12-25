@@ -13,13 +13,15 @@ export const metadata: Metadata = {
     statusBarStyle: "default",
   },
   icons: {
-    icon: [{ url: "/SKYlocation.png", sizes: "640x640", type: "image/png" }],
-    apple: [{ url: "/SKYlocation.png", sizes: "640x640", type: "image/png" }],
+    icon: [
+      { url: "/Main.png", sizes: "1600x1600", type: "image/png" },
+    ],
+    apple: [{ url: "/Main.png", sizes: "1600x1600", type: "image/png" }],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#6f4e37",
+  themeColor: "#f7f2ea",
   width: "device-width",
   initialScale: 1,
 };

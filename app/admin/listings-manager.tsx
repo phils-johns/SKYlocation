@@ -286,6 +286,7 @@ export function ListingsManager({ listings }: { listings: Listing[] }) {
           {success && <p className="sky-admin-success" role="status">{success}</p>}
           <div className="sky-admin-form-actions">
             <button className="sky-admin-submit" type="submit" disabled={busy || Boolean(deletingId)}>
+              {busy && <span className="sky-spinner" aria-hidden="true" />}
               {busy ? "Enregistrement…" : editingListing ? "Enregistrer les modifications" : "Publier l’annonce"}
             </button>
             {editingListing && (
@@ -329,7 +330,10 @@ export function ListingsManager({ listings }: { listings: Listing[] }) {
                 disabled={Boolean(deletingId) || busy}
                 aria-label={`Supprimer ${listing.title}`}
               >
-                <Trash2 size={17} />{deletingId === listing.id ? "Suppression…" : "Supprimer"}
+                {deletingId === listing.id
+                  ? <span className="sky-spinner" aria-hidden="true" />
+                  : <Trash2 size={17} />}
+                {deletingId === listing.id ? "Suppression…" : "Supprimer"}
               </button>
             </article>
           ))

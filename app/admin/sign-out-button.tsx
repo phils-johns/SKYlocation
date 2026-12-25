@@ -32,6 +32,7 @@ export function SignOutButton() {
   return (
     <div>
       <button className="sky-logout-button" type="button" onClick={() => void signOut()} disabled={busy}>
+        {busy && <span className="sky-spinner" aria-hidden="true" />}
         {busy ? "Déconnexion…" : "Déconnexion"}
       </button>
       {message && <p className="sky-admin-message" role="alert">{message}</p>}

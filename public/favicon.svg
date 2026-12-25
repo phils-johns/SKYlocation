@@ -1,5 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#fff"/>
-  <path d="M30 7a3 3 0 0 1 4 0l25 20v27a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V27z" fill="#6f4e37"/>
-  <text x="32" y="44" fill="#fff" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="-1" text-anchor="middle">SKY</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1600">
+  <image href="/Main.png" width="1600" height="1600"/>
 </svg>
